@@ -545,7 +545,7 @@ function markCorridor(){
   var firstTodo=null;
   for(var i=0;i<eps.length;i++){if(!epDone(eps[i])){firstTodo=eps[i];break;}}
   rooms.forEach(function(r){
-    if(r.classList.contains('locked'))return; /* 粉丝版：锁定课不标状态——总站进度（classroom-epXX-done）会串过来，曾让第 4 课在锁定态显示 ✓/已查完 */
+    if(r.classList.contains('locked'))return; /* 粉丝版：锁定课不标状态——本机 classroom-epXX-done 进度会串过来，曾让第 4 课在锁定态显示 ✓/已查完 */
     var ep=r.getAttribute('data-ep');
     var plate=r.querySelector('.room-plate');
     if(epDone(ep)){r.classList.add('done');if(plate)plate.textContent='\u2713';}
